@@ -8,9 +8,11 @@ built while following Epitech Lyon's "Cartridge" UserGroup.
 - `cartridge/` — the SDK CLI (Go, [cobra](https://github.com/spf13/cobra)):
   cartridge header inspection/generation, build orchestration, emulator
   launching.
-- `bootstrap.S`, `gba.ld`, `Makefile` — the actual GBA program: an ARM
-  assembly bootstrap and the linker script used to build it into a
-  cartridge.
+- `source/` — the GBA program itself: `bootstrap.S` (ARM assembly entry
+  point, stack setup), `main.c` (kernel entry), `video.c` (screen driver).
+- `include/` — public headers (`types.h`, `video.h`).
+- `gba.ld`, `Makefile` — the linker script and build rules used to turn
+  `source/` into a cartridge.
 
 ## Requirements
 

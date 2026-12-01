@@ -7,11 +7,14 @@ OBJCOPY           := $(TOOLCHAIN_PREFIX)objcopy
 #   make CARTRIDGE=/path/to/cartridge
 CARTRIDGE ?= cartridge/bin/cartridge
 
-CFLAGS  := -mcpu=arm7tdmi -mlittle-endian -nostdlib
+INCLUDE := include
+SRCDIR  := source
+
+CFLAGS  := -mcpu=arm7tdmi -mlittle-endian -nostdlib -I$(INCLUDE)
 LDFLAGS := -T gba.ld
 
 TARGET := game
-SRCS   := bootstrap.S main.c video.c
+SRCS   := $(SRCDIR)/bootstrap.S $(SRCDIR)/main.c $(SRCDIR)/video.c
 
 all: $(TARGET).gba
 
