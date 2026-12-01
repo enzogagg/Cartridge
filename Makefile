@@ -11,7 +11,7 @@ CFLAGS  := -mcpu=arm7tdmi -mlittle-endian -nostdlib
 LDFLAGS := -T gba.ld
 
 TARGET := game
-SRCS   := bootstrap.S main.c
+SRCS   := bootstrap.S main.c video.c
 
 all: $(TARGET).gba
 
