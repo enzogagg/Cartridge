@@ -11,7 +11,7 @@ CFLAGS  := -mcpu=arm7tdmi -mlittle-endian -nostdlib
 LDFLAGS := -T gba.ld
 
 TARGET := game
-SRCS   := bootstrap.S
+SRCS   := bootstrap.S main.c
 
 all: $(TARGET).gba
 
@@ -24,7 +24,12 @@ $(TARGET).bin: $(TARGET).elf
 $(TARGET).gba: $(TARGET).bin
 	$(CARTRIDGE) hdr gen -o $@ -b $< -n "$(TARGET)"
 
-clean:
-	rm -f $(TARGET).elf $(TARGET).bin $(TARGET).gba
+# regenerate the .elf with a linker map (gba.map), to inspect symbol
+# placement and confirm _bootstrap really lands first in .text
+map:
+	$(CC) $(CFLAGS) $(LDFLAGS) -Wl,-Map=gba.map -Wl,--print-memory-usage -o $(TARGET).elf $(SRCS)
 
-.PHONY: all clean
+clean:
+	rm -f $(TARGET).elf $(TARGET).bin $(TARGET).gba gba.map
+
+.PHONY: all clean map
